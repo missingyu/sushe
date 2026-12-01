@@ -1,0 +1,5 @@
+请将三张原始现场照片放入此目录，不要裁剪或改变比例：
+01_alarm_and_hydrant_context.jpg
+02_fire_hydrant_closeup.jpg
+03_emergency_exit_sign_detail.jpg
+现有预览拼图不作为独立高清现场照片使用。
