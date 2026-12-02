@@ -1,3 +1,6 @@
 node_modules/
 *.log
 .DS_Store
+
+# Original report archive is fully extracted in team/report-station/.
+/安全疏散通道.zip

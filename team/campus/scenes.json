@@ -1,0 +1,416 @@
+{
+  "entry": "campus-1",
+  "skippedDuplicateEntry": "campus-0",
+  "nodes": {
+    "campus-0": {
+      "id": "campus-0",
+      "name": "宿舍出入口",
+      "file": "team/campus/campus_site/assets/scene-01-security.webp",
+      "size": [
+        1774,
+        887
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "从宿舍出入口进入室外疏散路线。通过门厅和通行闸机区域时保持通道畅通，不在门口停留。",
+      "cue": "",
+      "mapPoint": null,
+      "next": "campus-1",
+      "spots": [
+        {
+          "x": 0.32,
+          "y": 0.69,
+          "title": "保持出口通畅",
+          "image": "detail-gate.webp",
+          "desc": "这里是宿舍出入口的通行区域。发生紧急情况时，应听从现场人员指引，快速、有序通过出口，不在闸机前聚集，不逆向拥挤。",
+          "detailImage": "team/campus/campus_site/assets/detail-gate.webp",
+          "description": "这里是宿舍出入口的通行区域。发生紧急情况时，应听从现场人员指引，快速、有序通过出口，不在闸机前聚集，不逆向拥挤。",
+          "external": true
+        },
+        {
+          "x": 0.53,
+          "y": 0.54,
+          "title": "留意通行方向",
+          "image": "detail-terminal.webp",
+          "desc": "出入口附近设有通行识别设备。紧急疏散时不要停下来操作或等待设备核验，应按现场应急管理要求和工作人员指引通行。",
+          "detailImage": "team/campus/campus_site/assets/detail-terminal.webp",
+          "description": "出入口附近设有通行识别设备。紧急疏散时不要停下来操作或等待设备核验，应按现场应急管理要求和工作人员指引通行。",
+          "external": true
+        },
+        {
+          "x": 0.5,
+          "y": 0.72,
+          "title": "前往室外庭院",
+          "travel": true,
+          "external": true,
+          "next": "campus-1"
+        }
+      ]
+    },
+    "campus-1": {
+      "id": "campus-1",
+      "name": "宿舍区室外庭院",
+      "file": "team/campus/campus_site/assets/scene-02-courtyard.webp",
+      "size": [
+        1774,
+        887
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "离开宿舍出入口后进入室外庭院。沿可通行的硬质步道前进，避免穿越绿化区域。",
+      "cue": "",
+      "mapPoint": null,
+      "next": "campus-2",
+      "spots": [
+        {
+          "x": 0.27,
+          "y": 0.43,
+          "title": "避开树池与绿化带",
+          "image": "detail-wrapped-tree.webp",
+          "desc": "庭院内的树木和绿化区域属于景观空间，不是疏散通道。行进时沿硬质铺装步道通过，不跨越花坛，也不要在树木周边停留。",
+          "detailImage": "team/campus/campus_site/assets/detail-wrapped-tree.webp",
+          "description": "庭院内的树木和绿化区域属于景观空间，不是疏散通道。行进时沿硬质铺装步道通过，不跨越花坛，也不要在树木周边停留。",
+          "external": true
+        },
+        {
+          "x": 0.7,
+          "y": 0.38,
+          "title": "廊亭不是集合点",
+          "image": "detail-pavilion.webp",
+          "desc": "道路一侧可见木质廊亭。疏散时应继续沿开放道路前行，不进入廊亭内聚集，避免影响其他人员通行。",
+          "detailImage": "team/campus/campus_site/assets/detail-pavilion.webp",
+          "description": "道路一侧可见木质廊亭。疏散时应继续沿开放道路前行，不进入廊亭内聚集，避免影响其他人员通行。",
+          "external": true
+        },
+        {
+          "x": 0.51,
+          "y": 0.64,
+          "title": "沿室外步道继续前进",
+          "travel": true,
+          "external": true,
+          "next": "campus-2"
+        }
+      ]
+    },
+    "campus-2": {
+      "id": "campus-2",
+      "name": "中央花坛 · 左右分岔点",
+      "file": "team/campus/campus_site/assets/scene-03-courtyard-panorama.webp",
+      "size": [
+        2048,
+        1200
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "来到中央花坛分岔处。可以先向左或向右探索，两侧道路最终都会汇入晾晒衣物与自行车棚所在的宿舍生活通道。",
+      "cue": "",
+      "mapPoint": null,
+      "next": null,
+      "spots": [
+        {
+          "x": 0.53,
+          "y": 0.72,
+          "title": "不要穿越中央绿化岛",
+          "image": "detail-island.webp",
+          "desc": "中央环形绿化岛用于区分道路空间，不是通行区域。不要为了抄近路穿越绿化带或跨越路缘石，应沿现有道路绕行。",
+          "detailImage": "team/campus/campus_site/assets/detail-island.webp",
+          "description": "中央环形绿化岛用于区分道路空间，不是通行区域。不要为了抄近路穿越绿化带或跨越路缘石，应沿现有道路绕行。",
+          "external": true
+        },
+        {
+          "x": 0.48,
+          "y": 0.25,
+          "title": "辨认周边建筑方位",
+          "image": "detail-residence.webp",
+          "desc": "周边宿舍楼立面可作为辨认所在区域的参照。疏散时以连续开放的室外道路和现场指示为准，不要因寻找建筑入口而折返。",
+          "detailImage": "team/campus/campus_site/assets/detail-residence.webp",
+          "description": "周边宿舍楼立面可作为辨认所在区域的参照。疏散时以连续开放的室外道路和现场指示为准，不要因寻找建筑入口而折返。",
+          "external": true
+        },
+        {
+          "x": 0.28,
+          "y": 0.77,
+          "title": "选择左侧道路",
+          "branch": "left",
+          "travel": true,
+          "external": true
+        },
+        {
+          "x": 0.72,
+          "y": 0.77,
+          "title": "选择右侧道路",
+          "branch": "right",
+          "travel": true,
+          "external": true
+        }
+      ]
+    },
+    "campus-3": {
+      "id": "campus-3",
+      "name": "宿舍外侧通行道路",
+      "file": "team/campus/campus_site/assets/scene-04-dorm-walkway.webp",
+      "size": [
+        1774,
+        887
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "沿宿舍建筑外侧道路继续前行。注意晾晒物、自行车停放区与行人通道之间的空间关系。",
+      "cue": "",
+      "mapPoint": null,
+      "next": "campus-4",
+      "spots": [
+        {
+          "x": 0.27,
+          "y": 0.49,
+          "title": "注意晾晒物与临时障碍",
+          "image": "detail-laundry.webp",
+          "desc": "建筑外侧可见晾晒区域。通过时保持对前方路面的观察，不碰撞晾晒架和衣物；如通道被临时物品占用，选择现场明确开放的绕行路线。",
+          "detailImage": "team/campus/campus_site/assets/detail-laundry.webp",
+          "description": "建筑外侧可见晾晒区域。通过时保持对前方路面的观察，不碰撞晾晒架和衣物；如通道被临时物品占用，选择现场明确开放的绕行路线。",
+          "external": true
+        },
+        {
+          "x": 0.79,
+          "y": 0.49,
+          "title": "避开自行车停放区",
+          "image": "detail-bikes.webp",
+          "desc": "道路一侧为自行车棚及集中停放区域。疏散时沿棚外开放通道通过，不穿行于车辆之间，也不要在车棚内停留或集合。",
+          "detailImage": "team/campus/campus_site/assets/detail-bikes.webp",
+          "description": "道路一侧为自行车棚及集中停放区域。疏散时沿棚外开放通道通过，不穿行于车辆之间，也不要在车棚内停留或集合。",
+          "external": true
+        },
+        {
+          "x": 0.53,
+          "y": 0.61,
+          "title": "汇入共同道路，继续前行",
+          "travel": true,
+          "external": true,
+          "next": "campus-4"
+        }
+      ]
+    },
+    "campus-4": {
+      "id": "campus-4",
+      "name": "室外安全开阔区域（集合位置待核实）",
+      "file": "team/campus/campus_site/assets/scene-05-gym.webp",
+      "size": [
+        1774,
+        887
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "沿室外道路到达相对开阔的区域，远离宿舍建筑及可能存在坠落风险的外立面，完成本次网页演示路线。实际火灾疏散时，应继续听从现场消防人员指挥，前往指定安全区域，不要返回建筑。",
+      "cue": "",
+      "mapPoint": null,
+      "next": null,
+      "spots": [
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "title": "确认已离开建筑危险区域",
+          "image": "detail-gym.webp",
+          "desc": "到达开阔区域后，确认自己已远离起火建筑、外墙窗户及可能坠落物，不要停留在建筑出入口、车行道路或消防通道上。",
+          "detailImage": "team/campus/campus_site/assets/detail-gym.webp",
+          "description": "到达开阔区域后，确认自己已远离起火建筑、外墙窗户及可能坠落物，不要停留在建筑出入口、车行道路或消防通道上。",
+          "external": true
+        },
+        {
+          "x": 0.78,
+          "y": 0.4,
+          "title": "保持安全距离",
+          "image": "scene-05-gym.webp",
+          "desc": "在开阔区域内继续与建筑保持安全距离，留出消防车辆和救援人员通行空间。不要围观火情，也不要擅自返回建筑取物。",
+          "detailImage": "team/campus/campus_site/assets/scene-05-gym.webp",
+          "description": "在开阔区域内继续与建筑保持安全距离，留出消防车辆和救援人员通行空间。不要围观火情，也不要擅自返回建筑取物。",
+          "external": true
+        },
+        {
+          "x": 0.54,
+          "y": 0.75,
+          "title": "疏散路线完成",
+          "image": "detail-gym.webp",
+          "desc": "本网页演示路线到此结束。实际发生火灾时，应立即报警并听从消防救援人员及现场指挥人员安排，在安全区域等待后续处置。",
+          "detailImage": "team/campus/campus_site/assets/detail-gym.webp",
+          "description": "本网页演示路线到此结束。实际发生火灾时，应立即报警并听从消防救援人员及现场指挥人员安排，在安全区域等待后续处置。",
+          "external": true
+        }
+      ]
+    },
+    "left-0": {
+      "id": "left-0",
+      "name": "左侧支路 · 花坛外缘",
+      "file": "team/campus/campus_site/assets/left-01.webp",
+      "size": [
+        1600,
+        900
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "沿中央花坛左侧的硬质道路绕行，保持在路缘石外侧的通行路面上。",
+      "cue": "",
+      "mapPoint": null,
+      "next": "left-1",
+      "spots": [
+        {
+          "x": 0.78,
+          "y": 0.68,
+          "title": "继续沿左侧道路前行",
+          "travel": true,
+          "external": true,
+          "next": "left-1"
+        }
+      ]
+    },
+    "left-1": {
+      "id": "left-1",
+      "name": "左侧支路 · 宿舍楼转角",
+      "file": "team/campus/campus_site/assets/left-02.webp",
+      "size": [
+        1600,
+        900
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "道路沿宿舍楼外侧延伸，前方逐渐接近晾晒区域。",
+      "cue": "",
+      "mapPoint": null,
+      "next": "left-2",
+      "spots": [
+        {
+          "x": 0.8,
+          "y": 0.68,
+          "title": "沿楼外道路继续前行",
+          "travel": true,
+          "external": true,
+          "next": "left-2"
+        }
+      ]
+    },
+    "left-2": {
+      "id": "left-2",
+      "name": "共同道路 · 晾晒与自行车棚",
+      "file": "team/campus/campus_site/assets/right-04.webp",
+      "size": [
+        1600,
+        900
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "左侧支路已汇入宿舍生活通道。画面与右侧支路汇入后的共同道路保持一致，沿晾晒区域与自行车棚之间的通道继续向前。",
+      "cue": "",
+      "mapPoint": null,
+      "next": "campus-3",
+      "spots": [
+        {
+          "x": 0.8,
+          "y": 0.68,
+          "title": "沿共同道路继续前行",
+          "travel": true,
+          "external": true,
+          "next": "campus-3"
+        }
+      ]
+    },
+    "right-0": {
+      "id": "right-0",
+      "name": "右侧支路 · 花坛与围挡弯道",
+      "file": "team/campus/campus_site/assets/right-01.webp",
+      "size": [
+        1600,
+        900
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "沿中央花坛右侧绕行，蓝色施工围挡位于道路外侧。通过弯道时留意路面和通行边界。",
+      "cue": "",
+      "mapPoint": null,
+      "next": "right-1",
+      "spots": [
+        {
+          "x": 0.8,
+          "y": 0.68,
+          "title": "沿右侧弯道继续前行",
+          "travel": true,
+          "external": true,
+          "next": "right-1"
+        }
+      ]
+    },
+    "right-1": {
+      "id": "right-1",
+      "name": "右侧支路 · 宿舍楼外侧",
+      "file": "team/campus/campus_site/assets/right-02.webp",
+      "size": [
+        1600,
+        900
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "道路贴近宿舍楼外墙转向，沿连续硬质路面行进，不进入绿化区域。",
+      "cue": "",
+      "mapPoint": null,
+      "next": "right-2",
+      "spots": [
+        {
+          "x": 0.8,
+          "y": 0.68,
+          "title": "继续沿道路前行",
+          "travel": true,
+          "external": true,
+          "next": "right-2"
+        }
+      ]
+    },
+    "right-2": {
+      "id": "right-2",
+      "name": "右侧支路 · 纵向道路",
+      "file": "team/campus/campus_site/assets/right-03.webp",
+      "size": [
+        1600,
+        900
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "视野转向宿舍楼之间的纵向道路。沿道路向右转入纵向通道，继续前行即可接近晾晒与自行车棚所在的共同道路。",
+      "cue": "向右转，沿纵向道路继续前行",
+      "mapPoint": null,
+      "next": "right-3",
+      "spots": [
+        {
+          "x": 0.8,
+          "y": 0.68,
+          "title": "向右转，沿纵向道路继续前行",
+          "travel": true,
+          "external": true,
+          "next": "right-3"
+        }
+      ]
+    },
+    "right-3": {
+      "id": "right-3",
+      "name": "共同道路 · 晾晒与自行车棚",
+      "file": "team/campus/campus_site/assets/right-04.webp",
+      "size": [
+        1600,
+        900
+      ],
+      "center": 0.5,
+      "projection": "flat",
+      "description": "右侧支路汇入宿舍生活通道，可看到晾晒衣物与自行车棚。由此接回共同路线。",
+      "cue": "",
+      "mapPoint": null,
+      "next": "campus-3",
+      "spots": [
+        {
+          "x": 0.8,
+          "y": 0.68,
+          "title": "汇入共同道路，继续前行",
+          "travel": true,
+          "external": true,
+          "next": "campus-3"
+        }
+      ]
+    }
+  }
+}

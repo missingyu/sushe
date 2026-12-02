@@ -1,0 +1,21 @@
+# Local source material, unused exports and browser test screenshots.
+/Scene03_Assets/*
+!/Scene03_Assets/generated_previews/
+!/Scene03_Assets/scenes/
+/Scene03_Assets/generated_previews/*
+!/Scene03_Assets/generated_previews/panorama_03.jpg
+!/Scene03_Assets/generated_previews/panorama_rear_extended.png
+/Scene03_Assets/scenes/*
+!/Scene03_Assets/scenes/panorama_rear_clean.png
+/assets/*
+!/assets/hall_ring.webp
+!/assets/elevator.jpg
+!/assets/evacuation_map.jpg
+!/assets/exit_indicator_hd.png
+!/assets/extinguishers.png
+!/assets/hydrant.png
+!/assets/keep_quiet.png
+!/assets/manual_alarm_hd.png
+!/assets/no_smoking.png
+/tests/*.jpg
+__pycache__/

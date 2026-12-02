@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211e19">
+<title>校园消防安全 · 室外疏散路线与集合引导</title>
+<style>
+:root{--ink:#211e19;--panel:#252019ed;--gold:#c7ad77;--gold-bright:#f5dca4;--paper:#f4ead6;--muted:#c8b997}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font-family:"Noto Serif SC","Songti SC",SimSun,serif}
+button{font:inherit;color:inherit;cursor:pointer;background:#211d18c9;border:1px solid #c7ad7780;border-radius:30px;padding:10px 18px;backdrop-filter:blur(8px);transition:background .2s,border-color .2s,transform .2s}
+button:hover,button:focus-visible{background:#5b4d36;outline:2px solid #d9bc83;outline-offset:2px}
+button:active{transform:scale(.97)}button:disabled{opacity:.28;cursor:default}
+[hidden]{display:none!important}
+#view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#302c25;user-select:none}
+#view.drag{cursor:grabbing}
+#world{position:absolute;transform-origin:center center;will-change:transform;transition:filter .32s ease}
+#photo{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#world.focus{filter:blur(2.5px) saturate(.58) brightness(.56)}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#16130f9c 0%,transparent 24%,transparent 70%,#16130fb3 100%)}
+header{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:24px 32px;pointer-events:none}
+header>*{pointer-events:auto}.brand{font-size:17px;letter-spacing:.23em;text-shadow:0 2px 9px #000;white-space:nowrap}.brand small{display:block;font-size:10px;letter-spacing:.28em;color:#d5c19a;margin-top:5px}
+#home{font-size:13px;letter-spacing:.08em}
+#spots{position:absolute;inset:0;z-index:10;pointer-events:none}
+.spot{position:absolute;z-index:20;touch-action:manipulation;cursor:pointer;transform:translate(-50%,-50%);padding:0;width:60px;height:60px;border:1px solid var(--gold-bright);background:#30291e80;box-shadow:0 0 0 5px #edcb7d30,0 0 20px #f0d18a45;display:grid;place-items:center;pointer-events:auto}
+.spot:before{content:"";position:absolute;inset:-14px;border-radius:50%;pointer-events:auto}.spot:after{content:"";width:8px;height:8px;background:#ffe4a3;border-radius:50%;box-shadow:0 0 12px #ffe4a3}
+.spot.travel{width:60px;height:60px;background:#d5b777df;border-color:#fff0c5;box-shadow:0 0 0 7px #edcb7d38,0 0 26px #f0d18a70}
+.spot.travel:after{content:"›";width:auto;height:auto;background:none;color:#332819;font-family:Arial,sans-serif;font-size:34px;line-height:1;box-shadow:none;margin-top:-3px}
+.spot span{position:absolute;top:45px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#221d16e8;padding:6px 12px;border:1px solid #c7ad7770;border-radius:20px;font-size:13px;letter-spacing:.08em;color:#fff4db;box-shadow:0 4px 18px #0005;opacity:0;transition:opacity .18s;pointer-events:none}
+.spot:hover span,.spot:focus-visible span,.spot.branch-choice span{opacity:1}.spot:hover{box-shadow:0 0 0 9px #edcb7d55,0 0 26px #f0d18a70}
+#intro{position:absolute;z-index:4;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(90deg,#17130f58,#17130f28,#17130f58);padding:24px}
+#intro .eyebrow{font-size:12px;letter-spacing:.38em;color:#e5d0a3;margin:0 0 18px;text-shadow:0 2px 10px #000}
+h1{font-size:clamp(36px,6.5vw,78px);font-weight:400;letter-spacing:.2em;margin:0 0 18px;text-shadow:0 3px 24px #000;white-space:nowrap}
+#intro p{font-size:clamp(13px,1.5vw,16px);letter-spacing:.22em;color:#f1e6d1;text-shadow:0 2px 9px #000;margin:0}
+#start{justify-self:center;margin-top:32px;padding:14px 40px;letter-spacing:.16em;border-color:#d8bf8b;background:#29231bcf}
+#intro .hint{margin-top:22px;font-size:11px;letter-spacing:.18em;color:#d5c19a}
+footer{position:absolute;z-index:3;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:22px 32px;gap:12px}
+.caption{font-size:13px;letter-spacing:.12em;color:#e0cba3;text-shadow:0 2px 8px #000}.caption strong{font-weight:400;color:#f7e7c4;margin-right:12px}
+.nav{display:flex;gap:8px;align-items:center}.nav button{min-width:42px}
+#progress{position:absolute;z-index:3;left:50%;top:30px;transform:translateX(-50%);display:flex;gap:7px;align-items:center;pointer-events:none}
+#progress i{display:block;width:5px;height:5px;border-radius:50%;background:#f0dfbf66;box-shadow:0 1px 6px #000}
+#progress i.active{width:22px;border-radius:5px;background:var(--gold-bright)}
+.modal{position:absolute;z-index:6;inset:0;display:grid;place-items:center;background:#17140f38;padding:24px}
+.panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:34px;max-width:980px;width:min(94vw,980px);max-height:88dvh;padding:30px;background:var(--panel);border:1px solid #b79a65;border-radius:4px;box-shadow:0 20px 80px #0009;overflow:auto;animation:card-in .26s ease-out}
+@keyframes card-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.panel img{width:100%;max-height:62vh;object-fit:contain;background:#17140f;border:1px solid #78634355}
+.panel small{color:#bfb29b;letter-spacing:.18em}.panel h2{font-weight:400;font-size:clamp(24px,3vw,34px);letter-spacing:.12em;color:#e7ce95;margin:12px 0 14px}.panel p{line-height:1.95;font-size:16px;color:#eee3cf;margin:0 0 12px}.panel .note{font-size:12px;color:#c8b997;border-left:2px solid #b79a65;padding-left:12px;margin-top:16px}.close{margin-top:18px;letter-spacing:.08em}
+#veil{position:absolute;z-index:5;inset:0;pointer-events:none;background:#2c251b;opacity:0;transition:opacity .25s}#veil.on{opacity:.96}
+#portal{position:absolute;z-index:5;inset:0;pointer-events:none;display:none;overflow:hidden}
+#portal.active{display:block}
+#portal:before,#portal:after{content:"";position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(90deg,#252019 0%,#44372a 50%,#211e19 100%);transition:transform .55s cubic-bezier(.72,0,.25,1)}
+#portal:before{left:0;transform:translateX(0);border-right:1px solid #c7ad7755}#portal:after{right:0;transform:translateX(0);border-left:1px solid #c7ad7755}
+#portal.open:before{transform:translateX(-102%)}#portal.open:after{transform:translateX(102%)}
+#turnCue{position:absolute;z-index:4;left:50%;top:68%;transform:translate(-50%,-50%);padding:11px 18px;border:1px solid #d7bd83;border-radius:12px;background:#241f18e8;color:#fff0d0;font-size:clamp(14px,1.7vw,18px);letter-spacing:.08em;text-align:center;box-shadow:0 6px 22px #0006;pointer-events:none;white-space:nowrap}
+#arrival{position:absolute;left:50%;top:76%;transform:translate(-50%,-50%);padding:12px 18px;border:1px solid #c7ad77;border-radius:14px;background:#252019e8;color:#fff;font-size:clamp(14px,2vw,20px);line-height:1.65;text-align:center;box-shadow:0 6px 24px #0005;pointer-events:none;white-space:nowrap}
+@media(max-width:700px){#turnCue{top:62%;max-width:90vw;white-space:normal;font-size:13px}header{padding:15px}.brand{font-size:13px;letter-spacing:.14em}.brand small{font-size:9px}#home{font-size:11px;padding:8px 12px}#progress{top:62px}.shade{background:linear-gradient(180deg,#16130f9c 0%,transparent 18%,transparent 72%,#16130fb3 100%)}footer{padding:14px;flex-wrap:wrap;justify-content:center}.caption{width:100%;text-align:center;font-size:12px}.nav{justify-content:center;flex-wrap:wrap}.nav button{padding:8px 12px;font-size:12px}.panel{grid-template-columns:1fr;gap:14px;padding:18px;max-height:88dvh}.panel img{max-height:35dvh}.panel h2{font-size:24px;margin:8px 0}.panel p{font-size:14px}h1{white-space:normal;line-height:1.35}#intro p{line-height:1.9}.spot{width:54px;height:54px}.spot.travel{width:56px;height:56px}.spot span{font-size:11px;top:39px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="view" aria-label="校园室外疏散路线实景探索"><div id="world"><img id="photo" draggable="false" alt="校园空间全景"><div id="spots"></div></div></main>
+<div class="shade"></div>
+<header><div class="brand">校园消防安全 · 室外疏散导览<small>FIRE SAFETY / OUTDOOR EVACUATION ROUTE</small></div><button id="home" hidden>‹ 返回首页</button></header>
+<div id="progress" hidden aria-label="场景进度"></div>
+<section id="intro"><p class="eyebrow">OUTDOOR EVACUATION GUIDE</p><h1>室外疏散路线导览</h1><p>从宿舍出入口出发，沿实拍道路前行；在中央花坛处选择左右支路，最终汇入宿舍生活通道</p><button id="start">进入疏散路线　›</button><div class="hint">拖动查看现场 · 在花坛处分左右路线 · 两侧最终汇入晾衣通道</div></section>
+<footer id="controls" hidden><div class="caption" id="status" aria-live="polite"></div><div class="nav"><button id="prev">‹ 上一处</button><button id="left" aria-label="向左环视">←</button><button id="right" aria-label="向右环视">→</button><button id="next">下一处 ›</button></div></footer>
+<div id="veil"></div><div id="portal"></div>
+<div id="turnCue" hidden></div><div id="arrival" hidden>已抵达安全开阔区域｜本次疏散路线完成</div>
+<section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="title" hidden><article class="panel"><img id="detail" alt="场景物品细节"><div><small>疏散要点 / SAFETY NOTES</small><h2 id="title"></h2><div id="desc"></div><button class="close" id="close">返回场景　↵</button></div></article></section>
+<script>
+const baseScenes=[
+ {file:'scene-01-security.webp',name:'宿舍出入口',size:[1774,887],zoom:1.18,center:.5,description:'从宿舍出入口进入室外疏散路线。通过门厅和通行闸机区域时保持通道畅通，不在门口停留。',spots:[
+  {x:.32,y:.69,title:'保持出口通畅',image:'detail-gate.webp',desc:'这里是宿舍出入口的通行区域。发生紧急情况时，应听从现场人员指引，快速、有序通过出口，不在闸机前聚集，不逆向拥挤。'},
+  {x:.53,y:.54,title:'留意通行方向',image:'detail-terminal.webp',desc:'出入口附近设有通行识别设备。紧急疏散时不要停下来操作或等待设备核验，应按现场应急管理要求和工作人员指引通行。'},
+  {x:.50,y:.72,title:'前往室外庭院',to:1,travel:true}
+ ]},
+ {file:'scene-02-courtyard.webp',name:'宿舍区室外庭院',size:[1774,887],zoom:1.2,center:.5,description:'离开宿舍出入口后进入室外庭院。沿可通行的硬质步道前进，避免穿越绿化区域。',spots:[
+  {x:.27,y:.43,title:'避开树池与绿化带',image:'detail-wrapped-tree.webp',desc:'庭院内的树木和绿化区域属于景观空间，不是疏散通道。行进时沿硬质铺装步道通过，不跨越花坛，也不要在树木周边停留。'},
+  {x:.70,y:.38,title:'廊亭不是集合点',image:'detail-pavilion.webp',desc:'道路一侧可见木质廊亭。疏散时应继续沿开放道路前行，不进入廊亭内聚集，避免影响其他人员通行。'},
+  {x:.51,y:.64,title:'沿室外步道继续前进',to:2,travel:true}
+ ]},
+ {file:'scene-03-courtyard-panorama.webp',name:'中央花坛 · 左右分岔点',size:[2048,1200],zoom:1.07,center:.5,description:'来到中央花坛分岔处。可以先向左或向右探索，两侧道路最终都会汇入晾晒衣物与自行车棚所在的宿舍生活通道。',spots:[
+  {x:.53,y:.72,title:'不要穿越中央绿化岛',image:'detail-island.webp',desc:'中央环形绿化岛用于区分道路空间，不是通行区域。不要为了抄近路穿越绿化带或跨越路缘石，应沿现有道路绕行。'},
+  {x:.48,y:.25,title:'辨认周边建筑方位',image:'detail-residence.webp',desc:'周边宿舍楼立面可作为辨认所在区域的参照。疏散时以连续开放的室外道路和现场指示为准，不要因寻找建筑入口而折返。'},
+  {x:.28,y:.77,title:'选择左侧道路',branch:'left',travel:true},{x:.72,y:.77,title:'选择右侧道路',branch:'right',travel:true}
+ ]},
+ {file:'scene-04-dorm-walkway.webp',name:'宿舍外侧通行道路',size:[1774,887],zoom:1.2,center:.5,description:'沿宿舍建筑外侧道路继续前行。注意晾晒物、自行车停放区与行人通道之间的空间关系。',spots:[
+  {x:.27,y:.49,title:'注意晾晒物与临时障碍',image:'detail-laundry.webp',desc:'建筑外侧可见晾晒区域。通过时保持对前方路面的观察，不碰撞晾晒架和衣物；如通道被临时物品占用，选择现场明确开放的绕行路线。'},
+  {x:.79,y:.49,title:'避开自行车停放区',image:'detail-bikes.webp',desc:'道路一侧为自行车棚及集中停放区域。疏散时沿棚外开放通道通过，不穿行于车辆之间，也不要在车棚内停留或集合。'},
+  {x:.53,y:.61,title:'汇入共同道路，继续前行',to:4,travel:true}
+ ]},
+ {file:'scene-05-gym.webp',name:'安全开阔区域 · 疏散终点',size:[1774,887],zoom:1.18,center:.5,description:'沿室外道路到达相对开阔的区域，远离宿舍建筑及可能存在坠落风险的外立面，完成本次网页演示路线。实际火灾疏散时，应继续听从现场消防人员指挥，前往指定安全区域，不要返回建筑。',spots:[
+  {x:.50,y:.40,title:'确认已离开建筑危险区域',image:'detail-gym.webp',desc:'到达开阔区域后，确认自己已远离起火建筑、外墙窗户及可能坠落物，不要停留在建筑出入口、车行道路或消防通道上。'},
+  {x:.78,y:.40,title:'保持安全距离',image:'scene-05-gym.webp',desc:'在开阔区域内继续与建筑保持安全距离，留出消防车辆和救援人员通行空间。不要围观火情，也不要擅自返回建筑取物。'},
+  {x:.54,y:.75,title:'疏散路线完成',image:'detail-gym.webp',desc:'本网页演示路线到此结束。实际发生火灾时，应立即报警并听从消防救援人员及现场指挥人员安排，在安全区域等待后续处置。'}
+ ]}
+];
+let scenes=baseScenes;
+const branchFrames={
+ left:[
+  {file:'left-01.webp',name:'左侧支路 · 花坛外缘',size:[1600,900],zoom:1.02,center:.5,description:'沿中央花坛左侧的硬质道路绕行，保持在路缘石外侧的通行路面上。',spots:[{x:.78,y:.68,title:'继续沿左侧道路前行',to:4,travel:true}]},
+  {file:'left-02.webp',name:'左侧支路 · 宿舍楼转角',size:[1600,900],zoom:1.02,center:.5,description:'道路沿宿舍楼外侧延伸，前方逐渐接近晾晒区域。',spots:[{x:.80,y:.68,title:'沿楼外道路继续前行',to:5,travel:true}]},
+  {file:'right-04.webp',name:'共同道路 · 晾晒与自行车棚',size:[1600,900],zoom:1.02,center:.5,description:'左侧支路已汇入宿舍生活通道。画面与右侧支路汇入后的共同道路保持一致，沿晾晒区域与自行车棚之间的通道继续向前。',spots:[{x:.80,y:.68,title:'沿共同道路继续前行',to:6,travel:true}]}
+ ],
+ right:[
+  {file:'right-01.webp',name:'右侧支路 · 花坛与围挡弯道',size:[1600,900],zoom:1.02,center:.5,description:'沿中央花坛右侧绕行，蓝色施工围挡位于道路外侧。通过弯道时留意路面和通行边界。',spots:[{x:.80,y:.68,title:'沿右侧弯道继续前行',to:4,travel:true}]},
+  {file:'right-02.webp',name:'右侧支路 · 宿舍楼外侧',size:[1600,900],zoom:1.02,center:.5,description:'道路贴近宿舍楼外墙转向，沿连续硬质路面行进，不进入绿化区域。',spots:[{x:.80,y:.68,title:'继续沿道路前行',to:5,travel:true}]},
+  {file:'right-03.webp',name:'右侧支路 · 纵向道路',size:[1600,900],zoom:1.02,center:.5,description:'视野转向宿舍楼之间的纵向道路。沿道路向右转入纵向通道，继续前行即可接近晾晒与自行车棚所在的共同道路。',cue:'向右转，沿纵向道路继续前行',spots:[{x:.80,y:.68,title:'向右转，沿纵向道路继续前行',to:6,travel:true}]},
+  {file:'right-04.webp',name:'共同道路 · 晾晒与自行车棚',size:[1600,900],zoom:1.02,center:.5,description:'右侧支路汇入宿舍生活通道，可看到晾晒衣物与自行车棚。由此接回共同路线。',spots:[{x:.80,y:.68,title:'汇入共同道路，继续前行',to:7,travel:true}]}
+ ]
+};
+const $=id=>document.getElementById(id),view=$('view'),world=$('world'),photo=$('photo');
+let idx=0,mode='intro',pan=0,max=0,w=0,h=0,drag=null,busy=false,selected=null;
+const imageCache=new Map();
+function cachedImage(s){if(!imageCache.has(s.file)){const im=new Image();im.src='assets/'+s.file;imageCache.set(s.file,im)}return imageCache.get(s.file)}
+const progress=$('progress');
+function buildProgress(){progress.replaceChildren();scenes.forEach(s=>{const dot=document.createElement('i');dot.title=s.name;progress.append(dot)})}
+buildProgress();
+function layout(reset=false){const s=scenes[idx],[iw,ih]=s.size;const base=Math.max(view.clientWidth/iw,view.clientHeight/ih);const scale=base*s.zoom;w=iw*scale;h=ih*scale;max=Math.max(0,(w-view.clientWidth)/2);if(reset)pan=(.5-s.center)*w;pan=Math.max(-max,Math.min(max,pan));world.style.width=w+'px';world.style.height=h+'px';world.style.left=(view.clientWidth-w)/2+'px';world.style.top=(view.clientHeight-h)/2+'px';draw()}
+function draw(){world.style.transform=`translate3d(${pan}px,0,0)`;document.querySelectorAll('.spot').forEach(b=>{const x=(view.clientWidth-w)/2+pan+Number(b.dataset.x)*w;const y=(view.clientHeight-h)/2+Number(b.dataset.y)*h;b.style.visibility=x<12||x>view.clientWidth-12||y<12||y>view.clientHeight-12?'hidden':'visible'});$('left').disabled=pan>=max-.5;$('right').disabled=pan<=-max+.5}
+function updateProgress(){[...progress.children].forEach((d,i)=>d.classList.toggle('active',i===idx))}
+function render(reset=true){const s=scenes[idx];photo.src=cachedImage(s).src;photo.alt=s.name;$('spots').replaceChildren();if(mode==='explore'){s.spots.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='spot'+(p.travel?' travel':'')+(p.branch?' branch-choice':'');b.style.left=(p.x*100)+'%';b.style.top=(p.y*100)+'%';b.dataset.x=p.x;b.dataset.y=p.y;b.dataset.spotIndex=String(i);b.setAttribute('aria-label',p.title);b.title=p.title;const label=document.createElement('span');label.textContent=p.title;b.append(label);$('spots').append(b)})}
+ $('status').innerHTML=`<strong>${String(idx+1).padStart(2,'0')} / ${String(scenes.length).padStart(2,'0')}</strong>${s.name}`;$('prev').disabled=idx===0;$('next').disabled=idx===2||idx===scenes.length-1;updateProgress();layout(reset);$('arrival').hidden=!(idx===scenes.length-1&&mode==='explore');$('turnCue').hidden=!(mode==='explore'&&!!s.cue);$('turnCue').textContent=s.cue||''}
+function chooseBranch(side){
+ if(idx!==2||busy)return;
+ const branch=branchFrames[side];
+ const cloned=branch.map(s=>({...s,spots:s.spots.map(p=>({...p,to:p.to===undefined?undefined:p.to}))}));
+ // 顺序：支路前段 → 宿舍楼外侧纵向道路 → 汇入晾晒/自行车棚共同道路 → 安全开阔终点。
+ const lead=cloned.slice(0,-1);
+ const merge=cloned[cloned.length-1];
+ scenes=[...baseScenes.slice(0,3),...lead,baseScenes[3],merge,baseScenes[4]];
+ const offset=3;
+ lead.forEach((s,i)=>{s.spots=s.spots.map(p=>p.to===undefined?p:{...p,to:offset+i+1})});
+ // 宿舍楼外侧纵向道路之后，进入支路汇合处（晾晒与自行车棚）。
+ const mergeIndex=4+lead.length;
+ baseScenes[3].spots=baseScenes[3].spots.map(p=>p.to!==undefined?{...p,to:mergeIndex}:p);
+ merge.spots=[{x:.80,y:.68,title:'继续前往安全空旷区域',to:mergeIndex+1,travel:true}];
+ buildProgress();
+ go(3);
+}
+function setMode(m){mode=m;$('intro').hidden=m!=='intro';$('controls').hidden=m!=='explore';$('home').hidden=m==='intro';progress.hidden=m!=='explore';if(m==='explore')render();else{$('spots').replaceChildren();$('arrival').hidden=true;$('turnCue').hidden=true}}
+function go(n,door=false){if(n<0||n>=scenes.length||busy)return;busy=true;const veil=$('veil'),portal=$('portal');const finish=()=>{busy=false};if(door){portal.className='active';setTimeout(()=>{idx=n;render();portal.classList.add('open');setTimeout(()=>{portal.className='';finish()},620)},220)}else{veil.classList.add('on');setTimeout(()=>{idx=n;render();veil.classList.remove('on');finish()},230)}}
+function step(delta){go(Math.max(0,Math.min(scenes.length-1,idx+delta)))}
+function openDetail(s,b){selected=b;$('detail').src='assets/'+s.image;$('detail').alt=s.title;$('title').textContent=s.title;$('desc').replaceChildren();const p=document.createElement('p');p.textContent=s.desc;$('desc').append(p);world.classList.add('focus');$('modal').hidden=false;$('controls').inert=true;$('home').inert=true;view.inert=true;$('close').focus()}
+function closeDetail(){$('modal').hidden=true;world.classList.remove('focus');$('controls').inert=false;$('home').inert=false;view.inert=false;selected?.focus()}
+function move(d){pan=Math.max(-max,Math.min(max,pan+d));draw()}
+$('spots').addEventListener('click',e=>{const b=e.target.closest('button.spot');if(!b)return;e.preventDefault();e.stopPropagation();const s=scenes[idx],p=s.spots[Number(b.dataset.spotIndex)];if(!p)return;if(p.branch){chooseBranch(p.branch);return}if(p.to!==undefined){go(p.to,idx===0&&p.to===1);return}openDetail(p,b)});
+$('spots').addEventListener('pointerdown',e=>{if(e.target.closest('button.spot'))e.stopPropagation()});
+$('start').onclick=()=>setMode('explore');$('home').onclick=()=>{closeDetailIfOpen();idx=0;mode='intro';setMode('intro')};function closeDetailIfOpen(){if(!$('modal').hidden)closeDetail()}
+$('close').onclick=closeDetail;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('left').onclick=()=>move(view.clientWidth*.28);$('right').onclick=()=>move(-view.clientWidth*.28);
+view.onpointerdown=e=>{if(mode!=='explore'||e.target.closest('button, .spot')||!$('modal').hidden)return;drag={id:e.pointerId,x:e.clientX,p:pan};view.setPointerCapture(e.pointerId);view.classList.add('drag')};view.onpointermove=e=>{if(drag&&drag.id===e.pointerId){pan=Math.max(-max,Math.min(max,drag.p+e.clientX-drag.x));draw()}};function end(){drag=null;view.classList.remove('drag')}view.onpointerup=end;view.onpointercancel=end;
+window.addEventListener('resize',()=>layout());window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden){closeDetail();return}if(mode!=='explore'||!$('modal').hidden)return;if(e.key==='ArrowLeft')move(view.clientWidth*.18);if(e.key==='ArrowRight')move(-view.clientWidth*.18);if(e.key==='ArrowUp')step(1);if(e.key==='ArrowDown')step(-1)});
+render();
+</script>
+</body>
+</html>

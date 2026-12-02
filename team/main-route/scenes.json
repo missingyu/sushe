@@ -1,0 +1,202 @@
+[
+  {
+    "file": "panorama-01.jpg",
+    "name": "走廊入口",
+    "size": [
+      2048,
+      475
+    ],
+    "center": 0.438,
+    "spots": [
+      {
+        "x": 0.438,
+        "y": 0.69,
+        "to": 1,
+        "title": "沿走廊前进",
+        "ar": false
+      },
+      {
+        "x": 0.352,
+        "y": 0.44,
+        "title": "消防栓箱",
+        "image": "hydrant",
+        "kind": "hydrant"
+      }
+    ]
+  },
+  {
+    "file": "panorama-02.jpg",
+    "name": "消防设施区",
+    "size": [
+      2048,
+      441
+    ],
+    "center": 0.46,
+    "spots": [
+      {
+        "x": 0.46,
+        "y": 0.69,
+        "to": 2,
+        "title": "前往走廊尽头",
+        "ar": false
+      },
+      {
+        "x": 0.355,
+        "y": 0.44,
+        "title": "消防栓箱",
+        "image": "hydrant",
+        "kind": "hydrant"
+      }
+    ]
+  },
+  {
+    "file": "panorama-03.jpg",
+    "name": "走廊尽头",
+    "size": [
+      2048,
+      479
+    ],
+    "center": 0.3,
+    "spots": [
+      {
+        "x": 0.416,
+        "y": 0.43,
+        "title": "尽头窗户",
+        "image": "window",
+        "kind": "window"
+      },
+      {
+        "x": 0.291,
+        "y": 0.4,
+        "title": "安全出口门",
+        "image": "exit-door-full",
+        "kind": "exitdoor"
+      },
+      {
+        "x": 0.313,
+        "y": 0.085,
+        "title": "安全出口标志",
+        "image": "exit-sign-detail",
+        "kind": "sign"
+      }
+    ]
+  },
+  {
+    "file": "panorama-04.jpg",
+    "name": "楼梯间入口",
+    "size": [
+      2048,
+      581
+    ],
+    "center": 0.54,
+    "spots": [
+      {
+        "x": 0.54,
+        "y": 0.8,
+        "to": 4,
+        "title": "下楼梯",
+        "ar": true
+      }
+    ]
+  },
+  {
+    "file": "panorama-05.jpg",
+    "name": "下行至二楼",
+    "size": [
+      2048,
+      723
+    ],
+    "center": 0.44,
+    "spots": [
+      {
+        "x": 0.44,
+        "y": 0.82,
+        "to": 5,
+        "title": "下楼梯",
+        "ar": true
+      }
+    ]
+  },
+  {
+    "file": "panorama-06.jpg",
+    "name": "二楼楼梯平台",
+    "size": [
+      2048,
+      751
+    ],
+    "center": 0.53,
+    "spots": [
+      {
+        "x": 0.53,
+        "y": 0.82,
+        "to": 6,
+        "title": "下楼梯",
+        "ar": true
+      }
+    ]
+  },
+  {
+    "file": "panorama-07.jpg",
+    "name": "下行至一楼",
+    "size": [
+      2048,
+      723
+    ],
+    "center": 0.49,
+    "spots": [
+      {
+        "x": 0.49,
+        "y": 0.82,
+        "to": 7,
+        "title": "下楼梯",
+        "ar": true
+      }
+    ]
+  },
+  {
+    "file": "panorama-08.jpg",
+    "name": "一楼通道",
+    "size": [
+      2048,
+      440
+    ],
+    "center": 0.55,
+    "spots": [
+      {
+        "x": 0.55,
+        "y": 0.67,
+        "to": 8,
+        "title": "前往正门",
+        "ar": true
+      }
+    ]
+  },
+  {
+    "file": "panorama-09.jpg",
+    "name": "正门出口",
+    "size": [
+      2048,
+      709
+    ],
+    "center": 0.5,
+    "spots": [
+      {
+        "x": 0.5,
+        "y": 0.69,
+        "to": 9,
+        "title": "出门",
+        "ar": true
+      }
+    ]
+  },
+  {
+    "file": "panorama-10.jpg",
+    "name": "室外区域",
+    "size": [
+      1152,
+      2048
+    ],
+    "center": 0.5,
+    "spots": []
+  }
+]

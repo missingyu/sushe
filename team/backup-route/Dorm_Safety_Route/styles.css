@@ -1,0 +1,102 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font-family: system-ui,"Microsoft YaHei",sans-serif; color: #fff; background: #101414 }
+body { margin: 0; overflow: hidden }
+[hidden] { display: none !important }
+#scene, #pano, #markers, #shade, #projection { position: fixed; inset: 0; width: 100%; height: 100% }
+#pano { touch-action: none; cursor: grab }
+#pano:active { cursor: grabbing }
+#projection { pointer-events: none; overflow: hidden; background: #172822 }
+#projection img { position: absolute; left: 50%; top: 50%; max-width: none; transform-origin: center; backface-visibility: hidden; filter: url(#photo-tone); object-fit: fill }
+#pano:focus-visible { z-index: 1 }
+#markers { z-index: 2 }
+#hotspot { z-index: 3 !important }
+#shade { z-index: 4 }
+#experience-top, #mini-map, #view-controls, #task-panel, #load-error { z-index: 5 }
+#markers, #shade { pointer-events: none }
+#shade { background: #142522; opacity: 0; transition: opacity .28s }
+#shade.active { opacity: .85 }
+button { font: inherit; color: white; background: #122322bb; border: 1px solid #ffffff40; border-radius: 30px; padding: 10px 16px; cursor: pointer; min-height: 40px; transition: background .2s; backdrop-filter: blur(12px) }
+button:focus-visible, #pano:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+#pano:focus-visible { outline-offset: -4px }
+button:hover { background: #254d43e8 }
+button:disabled { opacity: .42; cursor: default }
+#experience-top { position: fixed; top: max(20px, env(safe-area-inset-top)); left: 24px; right: 24px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-shadow: 0 2px 10px #000; pointer-events: none }
+#experience-top strong { font-size: 16px }
+nav { pointer-events: auto; display: flex; gap: 12px; font-size: 14px }
+#mini-map { position: fixed; top: calc(max(20px, env(safe-area-inset-top)) + 65px); right: 24px; width: 210px; padding: 10px; border-radius: 14px; border: 1px solid #ffffff30; background: #132723ed; box-shadow: 0 8px 20px #0003 }
+.mini-header { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 8px }
+#mini-map:has(#mini-body[hidden]) .mini-header { margin-bottom: 0 }
+#fold { min-height: 28px; height: 28px; width: 28px; padding: 0 }
+#map-open { display: block; padding: 0; width: 100%; border-radius: 6px; overflow: hidden; line-height: 0 }
+#floor-image { width: 100%; display: block }
+#level-strip { padding: 16px 10px; display: flex; align-items: center; font-size: 13px; line-height: 1; color: #bad4c9 }
+#level-strip i { flex: 1; height: 2px; background: #b2d4c15e; margin: 0 5px }
+#level-strip .current { color: #ffd780 }
+.text-button { display: block; padding: 6px 0 0; min-height: auto; background: none; border: 0; border-radius: 0; font-size: 12px; color: #c3d2cd }
+#view-controls { position: fixed; right: 24px; bottom: 24px; display: grid; gap: 6px }
+#view-controls button { width: 42px; padding: 0; font-size: 19px }
+#task-panel { position: fixed; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(720px, calc(100vw - 160px)); background: #132723ed; border: 1px solid #ffffff30; backdrop-filter: blur(18px); border-radius: 18px; padding: 20px 24px; display: flex; align-items: center; gap: 16px }
+.task-copy { flex: 1 }
+#task-panel small, .task-meta { color: #a5c6b7; font-size: 13px }
+#task-panel small { letter-spacing: .12em }
+#task-panel h1 { margin: 6px 0; font-size: 21px; font-weight: 500 }
+#task-panel p { font-size: 14px; line-height: 1.55; color: #d6e2dd; margin: 5px 0 8px }
+.task-meta { display: flex; flex-wrap: wrap; gap: 4px 12px }
+.task-actions { display: flex; gap: 8px; font-size: 14px; white-space: nowrap }
+#next { background: #287358 }
+#next:hover { background: #31876a }
+#hotspot { position: absolute; z-index: 1; transform: translate(-50%,-50%); min-height: 46px; width: 46px; padding: 0; background: #3a2e178c; border-color: #ffd780b3; color: #ffe089; font-size: 25px; box-shadow: 0 0 16px #ffcd673d }
+#hotspot span { display: block; line-height: 1 }
+.marker { position: absolute; color: #ffd16b; transform: translate(-50%,-50%) scaleY(.72); font-size: 22px; text-shadow: 0 0 10px #ffb93d8a; line-height: 1 }
+#load-error { position: fixed; top: 46%; left: 50%; transform: translateX(-50%); background: #132723e8; border: 1px solid #ffffff30; padding: 10px 14px; border-radius: 30px; font-size: 14px; white-space: nowrap }
+dialog { background: #142925; color: white; border: 1px solid #ffffff33; border-radius: 18px; width: min(960px, 94vw); max-height: 88dvh; padding: 22px }
+dialog::backdrop { background: #000b; backdrop-filter: blur(8px) }
+dialog h2 { font-size: 22px; margin: 0 }
+dialog p { color: #c3d2cd; font-size: 14px }
+.close { float: right; font-size: 22px; padding-block: 4px }
+#map-layout { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 16px }
+#map-layout img { width: 100%; border-radius: 8px }
+#stops { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 0; padding-left: 26px; font-size: 14px }
+#stops button { width: 100%; border-radius: 8px; text-align: left; min-height: 32px; padding: 5px 9px }
+#stops [aria-current="step"] { background: #287358 }
+@media (max-width: 700px) {
+  #experience-top { left: 14px; right: 14px; top: max(12px, env(safe-area-inset-top)) }
+  #experience-top strong { font-size: 14px }
+  nav { gap: 5px; font-size: 12px }
+  nav button { min-height: 36px; padding: 7px 10px }
+  #mini-map { right: 14px; top: calc(max(12px, env(safe-area-inset-top)) + 48px); width: 122px; padding: 7px }
+  .mini-header { font-size: 12px; gap: 3px }
+  #fold { width: 24px; height: 24px; min-height: 24px }
+  #task-panel { width: calc(100% - 24px); bottom: max(12px,env(safe-area-inset-bottom)); padding: 13px 15px; align-items: stretch; flex-direction: column; gap: 8px }
+  #task-panel h1 { font-size: 18px; margin: 3px 0 }
+  #task-panel p { margin: 4px 0 }
+  .task-actions { justify-content: flex-end }
+  .task-actions button { padding: 7px 13px; min-height: 36px }
+  #view-controls { right: 14px; bottom: calc(max(12px,env(safe-area-inset-bottom)) + 172px) }
+  #view-controls button { width: 36px; min-height: 36px }
+  #map-layout { grid-template-columns: 1fr }
+  #map-layout img { max-height: 27dvh; object-fit: contain }
+}
+@media(prefers-reduced-motion:reduce) { *, *::before, *::after { transition: none !important } }
+#floor-ref { display: block; position: relative }
+#floor-ref svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+#floor-ref polyline { fill: none; stroke: #e9a52e; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 10 }
+#floor-ref circle { fill: #4bf6b0; stroke: #183e30; stroke-width: 6 }
+
+#pano { z-index: 1 }
+
+#projection { perspective-origin: center }
+#show-original { font-size: 12px !important }
+#original { width: max-content; max-width: min(94vw, 1300px); padding: 12px }
+#original .close { position: absolute; top: 16px; right: 16px; z-index: 1 }
+#original-image { display: block; max-height: 82dvh; max-width: 100%; object-fit: contain; margin: 0 auto }
+@media (max-width:700px) { #view-controls { bottom: calc(max(12px,env(safe-area-inset-bottom)) + 198px) } }
+
+.photo-filters { position: absolute; pointer-events: none }
+
+#view-heading {
+  position: fixed; z-index: 3; pointer-events: none; top: 76px; left: 24px;
+  display: flex; align-items: center; gap: 9px; padding: 6px 10px; border: 1px solid #fff3;
+  background: #10231edb; border-radius: 20px; font-size: 12px; color: #cde4d8;
+}
+@media(max-width:700px) { #view-heading { top: calc(max(12px,env(safe-area-inset-top)) + 48px); left: 14px } }
