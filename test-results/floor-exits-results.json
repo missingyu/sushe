@@ -1,0 +1,20 @@
+[
+  {
+    "viewport": "1440x1000",
+    "allThreeExits": true,
+    "focusesCentered": true,
+    "routeSelectionPreserved": true,
+    "bothSourceImages": true,
+    "noFake2FLocation": true,
+    "errors": []
+  },
+  {
+    "viewport": "390x844 touch emulation",
+    "allThreeExits": true,
+    "focusesCentered": true,
+    "routeSelectionPreserved": true,
+    "bothSourceImages": true,
+    "noFake2FLocation": true,
+    "errors": []
+  }
+]

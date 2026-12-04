@@ -28,3 +28,49 @@ header,nav,#learning-progress,#route-selection,#route-guide,#hint{display:none!i
 #map-legend{margin:12px 0;font-size:14px}#map-legend>div{border-left:2px solid #6dac8b;padding-left:12px}#map-legend p{margin:7px 0}.legend-main{color:#22ef9d}.legend-backup{color:#ffbd42}
 
 .scene-loading{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#10221fe8;color:#dceee4;font-size:16px;pointer-events:none}.scene-loading[hidden]{display:none}
+
+/* Floor-plan orientation and all three stairs shown in the source map. */
+#floor-map #map-viewport{height:46dvh;min-height:240px;user-select:none;-webkit-user-select:none}
+#map-image{-webkit-user-drag:none}
+.map-north{pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:1px;color:#e4f8eb;background:#10271fea;border:1px solid #89b8a280;border-radius:9px;padding:4px 6px}
+.map-north svg{width:36px;height:40px;display:block}
+.map-north svg text{fill:#effff5;font:700 13px system-ui}
+.map-north span{font-size:11px;white-space:nowrap;line-height:1.4}
+.map-north-full{position:absolute;left:12px;top:12px;z-index:1}
+.map-north-mini{position:absolute;left:4px;top:4px;padding:2px 3px;border-radius:5px}
+.map-north-mini svg{width:22px;height:26px}
+.map-north-mini span{font-size:10px}
+#mini-exit-overview{display:block;width:100%;border-radius:7px;min-height:34px;font-size:12px;padding:6px;margin-top:7px;color:#bfe8ce}
+#mini-map.collapsed #mini-exit-overview{display:none}
+#map-overlay .floor-exit{pointer-events:all;cursor:pointer}
+#map-overlay .floor-exit-bound,#mini-overlay .floor-exit-bound{fill:#b7ffe21c;stroke:#defbe9;stroke-width:3}
+#mini-overlay .floor-exit-bound{stroke-width:6}
+#map-overlay .floor-exit-dot,#mini-overlay .floor-exit-dot{fill:#164b36;stroke:#e8fff1;stroke-width:3}
+#mini-overlay .floor-exit-dot{stroke-width:6}
+#map-overlay .floor-exit-label{font:600 18px system-ui;fill:#0d4e31;stroke:#fff;stroke-width:6;paint-order:stroke}
+#map-overlay .floor-exit:hover .floor-exit-bound,#map-overlay .floor-exit:focus .floor-exit-bound,#map-overlay .floor-exit.is-selected .floor-exit-bound,#mini-overlay .floor-exit.is-selected .floor-exit-bound{fill:#bbffb34d;stroke:#ffc975;stroke-width:5}
+#map-overlay .floor-exit:focus{outline:none}
+#floor-exit-overview{margin-top:14px}
+.floor-exit-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;margin-bottom:8px}
+.floor-exit-heading span{color:#a8c3b5;font-size:12px}
+#floor-exit-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#floor-exit-buttons button{padding:10px 12px;border-radius:10px;text-align:left;min-height:58px}
+#floor-exit-buttons strong{display:block;font-size:14px;font-weight:500}
+#floor-exit-buttons span{display:block;font-size:12px;color:#adc9b9;margin-top:4px}
+#floor-exit-buttons button[aria-pressed=true]{background:#295340;border-color:#e8c38b}
+#floor-map #floor-exit-feedback{margin:8px 0;font-size:12px;min-height:1.6em}
+@media(max-width:650px){
+  #floor-map{padding:16px}
+  #floor-map h2{font-size:19px;margin-top:10px;padding-right:65px;line-height:1.5}
+  #floor-map #map-viewport{height:39dvh;min-height:220px}
+  #floor-map .map-tools{gap:5px}
+  #floor-map .map-tools button{font-size:13px;padding:8px 10px;min-height:40px}
+  #floor-exit-buttons{grid-template-columns:1fr}
+  #floor-exit-buttons button{min-height:44px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #floor-exit-buttons strong{font-size:13px}
+  #floor-exit-buttons span{font-size:11px;margin-top:0}
+  .floor-exit-heading{align-items:flex-start;flex-direction:column;gap:3px}
+  .map-north-mini svg{width:18px;height:22px}
+  .map-north-mini span{font-size:9px}
+  #mini-exit-overview{font-size:11px;min-height:30px;padding:5px}
+}

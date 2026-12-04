@@ -1,0 +1,303 @@
+[
+  {
+    "id": "third-0",
+    "name": "中间通道继续向上方电梯厅",
+    "floor": 3,
+    "hint": "最远备用路线：主、备通道均受阻且此方向安全时使用。普通电梯不得用于火灾逃生。",
+    "file": "team/third-route/optimized-01.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "projection": "flat",
+    "center": 0.5,
+    "zoom": 1,
+    "mapPoint": null,
+    "spots": [
+      {
+        "x": 0.5,
+        "y": 0.65,
+        "to": 1,
+        "title": "前进",
+        "arrow": "↑"
+      },
+      {
+        "x": 0.403,
+        "y": 0.61,
+        "title": "低位疏散指示",
+        "description": "绿色疏散标识用于辨认方向。结合现场箭头、烟火状况和救援指引判断，不进入浓烟或受阻通道。",
+        "detailImage": "team/third-route/detail-0-1.png"
+      }
+    ]
+  },
+  {
+    "id": "third-1",
+    "name": "上方电梯厅 · 通道入口",
+    "floor": 3,
+    "hint": "沿当前画面中灭火器旁的长走廊继续。点击通道地面的前进标记，不进入电梯。",
+    "file": "team/third-route/optimized-02.png",
+    "size": [
+      1672,
+      462
+    ],
+    "projection": "cylindrical",
+    "center": 0.12,
+    "zoom": 1.22,
+    "mapPoint": null,
+    "spots": [
+      {
+        "x": 0.087,
+        "y": 0.6,
+        "to": 2,
+        "title": "沿此通道前进",
+        "arrow": "↑"
+      },
+      {
+        "x": 0.862,
+        "y": 0.55,
+        "title": "消火栓柜",
+        "description": "现场柜体标有消火栓、灭火器箱及火警119。保持柜前通道畅通。设备应由受训人员按规定使用，学生应优先报警和撤离。",
+        "detailImage": "team/third-route/detail-1-1.png"
+      }
+    ],
+    "uvCrop": {
+      "top": 0.269,
+      "bottom": 0.76
+    },
+    "dragMode": "angular"
+  },
+  {
+    "id": "third-2",
+    "name": "第三通道长走廊",
+    "floor": 3,
+    "hint": "最远备用路线：主、备通道均受阻且此方向安全时使用。普通电梯不得用于火灾逃生。",
+    "file": "team/third-route/optimized-03.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "projection": "flat",
+    "center": 0.5,
+    "zoom": 1,
+    "mapPoint": null,
+    "spots": [
+      {
+        "x": 0.5,
+        "y": 0.65,
+        "to": 3,
+        "title": "前进",
+        "arrow": "↑"
+      },
+      {
+        "x": 0.736,
+        "y": 0.55,
+        "title": "消火栓柜",
+        "description": "现场柜体标有消火栓、灭火器箱及火警119。保持柜前通道畅通。设备应由受训人员按规定使用，学生应优先报警和撤离。",
+        "detailImage": "team/third-route/detail-2-1.png"
+      },
+      {
+        "x": 0.286,
+        "y": 0.75,
+        "title": "疏散指示标识",
+        "description": "绿色疏散标识用于辨认方向。结合现场箭头、烟火状况和救援指引判断，不进入浓烟或受阻通道。",
+        "detailImage": "team/third-route/detail-2-2.png"
+      }
+    ],
+    "centerY": 0.6
+  },
+  {
+    "id": "third-3",
+    "name": "走廊尽头转向楼梯间",
+    "floor": 3,
+    "hint": "最远备用路线：主、备通道均受阻且此方向安全时使用。普通电梯不得用于火灾逃生。",
+    "file": "team/third-route/optimized-05.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "projection": "flat",
+    "center": 0.5,
+    "zoom": 1,
+    "mapPoint": null,
+    "spots": [
+      {
+        "x": 0.5,
+        "y": 0.65,
+        "to": 4,
+        "title": "前进",
+        "arrow": "↑"
+      }
+    ]
+  },
+  {
+    "id": "third-4",
+    "name": "三层防火门",
+    "floor": 3,
+    "hint": "最远备用路线：主、备通道均受阻且此方向安全时使用。普通电梯不得用于火灾逃生。",
+    "file": "team/third-route/optimized-04.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "projection": "flat",
+    "center": 0.5,
+    "zoom": 1,
+    "mapPoint": null,
+    "spots": [
+      {
+        "x": 0.5,
+        "y": 0.65,
+        "to": 5,
+        "title": "前进",
+        "arrow": "↑"
+      },
+      {
+        "x": 0.52,
+        "y": 0.56,
+        "title": "防火门",
+        "description": "防火门用于防火分隔。按现场指示通行，通过后保持正常关闭，不用物品顶住。",
+        "detailImage": "team/third-route/detail-4-1.png"
+      }
+    ]
+  },
+  {
+    "id": "third-5",
+    "name": "二层楼梯转向平台",
+    "floor": 2,
+    "hint": "门上清楚标有2F，当前已到二楼。辨认下行楼梯，沿扶手有序继续下楼。",
+    "file": "team/third-route/optimized-06.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "projection": "flat",
+    "center": 0.5,
+    "zoom": 1,
+    "mapPoint": null,
+    "spots": [
+      {
+        "x": 0.5,
+        "y": 0.65,
+        "to": 6,
+        "title": "前进",
+        "arrow": "↑"
+      },
+      {
+        "x": 0.035,
+        "y": 0.37,
+        "title": "二楼楼层标识",
+        "description": "照片门上标有2F，当前为二楼。沿下行楼梯继续，不乘普通电梯。",
+        "detailImage": "team/third-route/detail-5-1.png"
+      },
+      {
+        "x": 0.6,
+        "y": 0.73,
+        "title": "楼梯扶手",
+        "description": "下楼时使用扶手，注意台阶，不奔跑推挤。沿实际下行梯段继续。",
+        "detailImage": "team/third-route/detail-5-2.png"
+      }
+    ]
+  },
+  {
+    "id": "third-6",
+    "name": "二层楼梯平台",
+    "floor": 2,
+    "hint": "最远备用路线：主、备通道均受阻且此方向安全时使用。普通电梯不得用于火灾逃生。",
+    "file": "team/third-route/floor-2.png",
+    "size": [
+      3024,
+      4032
+    ],
+    "projection": "flat",
+    "center": 0.5,
+    "zoom": 1,
+    "mapPoint": null,
+    "spots": [
+      {
+        "x": 0.5,
+        "y": 0.65,
+        "to": 7,
+        "title": "前进",
+        "arrow": "↑"
+      }
+    ]
+  },
+  {
+    "id": "third-7",
+    "name": "一层楼梯与闸机",
+    "floor": 1,
+    "hint": "最远备用路线：主、备通道均受阻且此方向安全时使用。普通电梯不得用于火灾逃生。",
+    "file": "team/third-route/optimized-07.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "projection": "flat",
+    "center": 0.5,
+    "zoom": 1,
+    "mapPoint": null,
+    "spots": [
+      {
+        "x": 0.5,
+        "y": 0.65,
+        "to": 8,
+        "title": "前进",
+        "arrow": "↑"
+      },
+      {
+        "x": 0.492,
+        "y": 0.135,
+        "title": "一楼疏散与楼层标识",
+        "description": "标牌显示1F，当前为一楼。按现场安全出口指示通过，不把普通电梯作为逃生工具。",
+        "detailImage": "team/third-route/detail-7-1.png"
+      }
+    ]
+  },
+  {
+    "id": "third-8",
+    "name": "一层出口",
+    "floor": 1,
+    "hint": "最远备用路线：主、备通道均受阻且此方向安全时使用。普通电梯不得用于火灾逃生。",
+    "file": "team/third-route/optimized-08.png",
+    "size": [
+      1672,
+      941
+    ],
+    "projection": "flat",
+    "center": 0.5,
+    "zoom": 1,
+    "mapPoint": null,
+    "spots": [
+      {
+        "x": 0.5,
+        "y": 0.65,
+        "to": 9,
+        "title": "前进",
+        "arrow": "↑"
+      },
+      {
+        "x": 0.54,
+        "y": 0.05,
+        "title": "安全出口标识",
+        "description": "绿色疏散标识用于辨认方向。结合现场箭头、烟火状况和救援指引判断，不进入浓烟或受阻通道。",
+        "detailImage": "team/third-route/detail-8-1.png"
+      }
+    ]
+  },
+  {
+    "id": "third-9",
+    "name": "出口外侧步道",
+    "floor": 1,
+    "hint": "最远备用路线：主、备通道均受阻且此方向安全时使用。普通电梯不得用于火灾逃生。",
+    "file": "team/third-route/outdoor-exit.png",
+    "size": [
+      9298,
+      3826
+    ],
+    "projection": "flat",
+    "center": 0.5,
+    "zoom": 1,
+    "mapPoint": null,
+    "spots": []
+  }
+]
